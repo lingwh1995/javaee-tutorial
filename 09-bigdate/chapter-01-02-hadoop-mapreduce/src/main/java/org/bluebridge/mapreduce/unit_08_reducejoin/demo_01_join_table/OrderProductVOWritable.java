@@ -67,6 +67,11 @@ public class OrderProductVOWritable implements Writable {
 
     @Override
     public String toString() {
-        return orderId + "\t" + productName + "\t" + amount;
+        return "OrderProductVOWritable{" +
+                "source='" + source + '\'' +
+                ", orderId='" + orderId + '\'' +
+                ", amount=" + amount +
+                ", productName='" + productName + '\'' +
+                '}';
     }
 }

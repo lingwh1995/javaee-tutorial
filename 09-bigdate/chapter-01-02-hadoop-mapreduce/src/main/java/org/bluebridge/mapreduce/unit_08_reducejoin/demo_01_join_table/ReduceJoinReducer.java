@@ -22,6 +22,13 @@ public class ReduceJoinReducer extends Reducer<Text, OrderProductVOWritable, Nul
     @Override
     protected void reduce(Text key, Iterable<OrderProductVOWritable> values, Context context)
             throws IOException, InterruptedException {
+        // 打印每个 value 值，可以更方便的观察分析程序执行过程
+        // 打印方式一
+        values.forEach(System.out::println);
+        // 打印方式二
+//        for (OrderProductVOWritable orderProductVO : values) {
+//            System.out.println(orderProductVO);
+//        }
         String productName = "";
         List<OrderProductVOWritable> orderList = new ArrayList<>();
 
