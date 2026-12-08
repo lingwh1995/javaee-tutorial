@@ -46,13 +46,6 @@
         </dependency>
         <!-- junit结束 -->
 
-        <!-- hutool开始 -->
-        <dependency>
-            <groupId>cn.hutool</groupId>
-            <artifactId>hutool-all</artifactId>
-        </dependency>
-        <!-- hutool开始 -->
-
         <!-- gson开始 -->
         <dependency>
             <groupId>com.google.code.gson</groupId>
@@ -66,6 +59,20 @@
             <artifactId>guava</artifactId>
         </dependency>
         <!-- guava结束 -->
+
+        <!-- hutool开始 -->
+        <dependency>
+            <groupId>cn.hutool</groupId>
+            <artifactId>hutool-all</artifactId>
+        </dependency>
+        <!-- hutool开始 -->
+
+        <!-- snakeyaml开始（解析模拟器的 message.yml 报文配置） -->
+        <dependency>
+            <groupId>org.yaml</groupId>
+            <artifactId>snakeyaml</artifactId>
+        </dependency>
+        <!-- snakeyaml结束 -->
     </dependencies>
 
 </project>

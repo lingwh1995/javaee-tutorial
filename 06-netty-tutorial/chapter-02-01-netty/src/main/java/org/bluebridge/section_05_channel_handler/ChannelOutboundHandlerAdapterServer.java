@@ -26,7 +26,7 @@ public class ChannelOutboundHandlerAdapterServer {
     private static final String HOST = "127.0.0.1";
     private static final int PORT = 8080;
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
         new ServerBootstrap()
             .group(new NioEventLoopGroup())
             .channel(NioServerSocketChannel.class)
@@ -234,6 +234,7 @@ public class ChannelOutboundHandlerAdapterServer {
                     });
                 }
             })
-            .bind(HOST, PORT);
+            .bind(HOST, PORT)
+            .sync();
     }
 }

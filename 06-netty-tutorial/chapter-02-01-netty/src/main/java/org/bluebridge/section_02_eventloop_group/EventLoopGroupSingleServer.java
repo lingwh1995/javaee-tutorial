@@ -45,7 +45,7 @@ public class EventLoopGroupSingleServer {
     private static final String HOST = "127.0.0.1";
     private static final int PORT = 8080;
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
         new ServerBootstrap()
             // 无参构造函数会自动设置线程数为 CPU 核心数的两倍。
             .group(new NioEventLoopGroup())
@@ -66,6 +66,7 @@ public class EventLoopGroupSingleServer {
                     });
                 }
             })
-            .bind(HOST, PORT);
+            .bind(HOST, PORT)
+            .sync();
     }
 }

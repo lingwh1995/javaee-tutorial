@@ -161,10 +161,10 @@
                         <id>del-jar</id>
                         <phase>clean</phase>
                         <configuration>
-                            <tasks>
-                                <!-- 这是将当前模块下的target下的jar包删除-->
+                            <target>
+                                <!-- 这是将当前模块下的 target 下的 jar 包删除-->
                                 <delete file="docker/${project.build.finalName}.jar"/>
-                            </tasks>
+                            </target>
                         </configuration>
                         <goals>
                             <goal>run</goal>
@@ -174,10 +174,10 @@
                         <id>copy-jar</id>
                         <phase>install</phase>
                         <configuration>
-                            <tasks>
-                                <!-- 这是将当前模块下的target下的jar包copy到当前模块根目录下docker目录中-->
+                            <target>
+                                <!-- 这是将当前模块下的 target下的 jar 包 copy 到当前模块根目录下docker目录中-->
                                 <copy todir="docker" file="target/${project.build.finalName}.jar"></copy>
-                            </tasks>
+                            </target>
                         </configuration>
                         <goals>
                             <goal>run</goal>

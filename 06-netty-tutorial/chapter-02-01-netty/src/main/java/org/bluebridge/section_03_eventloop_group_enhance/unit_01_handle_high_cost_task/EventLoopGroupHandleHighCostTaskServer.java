@@ -23,7 +23,7 @@ public class EventLoopGroupHandleHighCostTaskServer {
     private static final String HOST = "127.0.0.1";
     private static final int PORT = 8080;
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
         // 细分：独立出来一个 EventLoopGroup 来处理耗时较长的任务
         EventLoopGroup eventExecutors = new DefaultEventLoopGroup();
 
@@ -80,6 +80,9 @@ public class EventLoopGroupHandleHighCostTaskServer {
                     });
                 }
             })
-            .bind(HOST, PORT);
+            // 绑定主机和端口
+            .bind(HOST, PORT)
+            // 保证绑定主机和端口完成后再继续
+            .sync();
     }
 }

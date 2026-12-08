@@ -33,7 +33,7 @@ public class HelloServer {
     private static final String HOST = "127.0.0.1";
     private static final int PORT = 8080;
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
         //useSimpleChannelInboundHandlerAsHandler();
         useChannelInboundHandlerAdapterAsHandler();
     }
@@ -41,7 +41,7 @@ public class HelloServer {
     /**
      * 使用 SimpleChannelInboundHandler 作为入站处理器
      */
-    private static void useSimpleChannelInboundHandlerAsHandler() {
+    private static void useSimpleChannelInboundHandlerAsHandler() throws InterruptedException {
         // 1. 启动器，负责装配 netty 组件，启动服务器
         new ServerBootstrap()
             // 2. 创建 NioEventLoopGroup，可以简单理解为 线程池 + Selector
@@ -67,13 +67,17 @@ public class HelloServer {
                     });
                 }
                 // 7. ServerSocketChannel 绑定 8080 端口
-            }).bind(HOST, PORT);
+            })
+            // 8. 绑定主机和端口
+            .bind(HOST, PORT)
+            // 9. 保证绑定主机和端口完成后再继续
+            .sync();
     }
 
     /**
      * 使用 ChannelInboundHandlerAdapter 作为入站处理器
      */
-    private static void useChannelInboundHandlerAdapterAsHandler() {
+    private static void useChannelInboundHandlerAdapterAsHandler() throws InterruptedException {
         // 1. ServerBootstrap：负责组装 netty 组件，启动 netty
         new ServerBootstrap()
             // 2. EventLoop：WorkerEventLoop(selector ， thread)，类似于 accept 方法的作用
@@ -101,6 +105,10 @@ public class HelloServer {
                         });
                     }
                 }
-            ).bind(HOST, PORT);
+            )
+            // 9. 绑定主机和端口
+            .bind(HOST, PORT)
+            // 10. 保证绑定主机和端口完成后再继续
+            .sync();
     }
 }

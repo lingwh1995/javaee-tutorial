@@ -30,6 +30,8 @@
         <protobuf-java.version>3.11.3</protobuf-java.version>
         <junit4.version>4.12</junit4.version>
         <spring.boot.version>2.7.6</spring.boot.version>
+        <hutool.version>5.8.3</hutool.version>
+        <snakeyaml.version>1.33</snakeyaml.version>
     </properties>
 
     <dependencyManagement>
@@ -101,9 +103,17 @@
             <dependency>
                 <groupId>cn.hutool</groupId>
                 <artifactId>hutool-all</artifactId>
-                <version>5.8.3</version>
+                <version>${hutool.version}</version>
             </dependency>
             <!-- hutool开始 -->
+
+            <!-- snakeyaml开始（解析模拟器的 message.yml 报文配置） -->
+            <dependency>
+                <groupId>org.yaml</groupId>
+                <artifactId>snakeyaml</artifactId>
+                <version>${snakeyaml.version}</version>
+            </dependency>
+            <!-- snakeyaml结束 -->
         </dependencies>
     </dependencyManagement>
 
