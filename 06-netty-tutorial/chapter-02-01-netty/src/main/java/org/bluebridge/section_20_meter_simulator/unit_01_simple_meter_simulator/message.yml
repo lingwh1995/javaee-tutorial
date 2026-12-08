@@ -1,5 +1,5 @@
 simulator:
-  default: 'chinagas_zr-106-wl-b-03:message-1:'
+  default: 'chinagas_zr-106-wl-b-03:message-2:'
   project:
     template:
       name: xxx
@@ -14,7 +14,7 @@ simulator:
     chinagas_zr-106-wl-b-03:
       name: 中燃港华协议
       host: 127.0.0.1
-      port: 8080
+      port: 6010
       message-1:
         desc: 1001多帧上报
         content:
@@ -34,6 +34,29 @@ simulator:
             desc: 1001上行第三帧
             delay: 500
       message-2:
+        desc: 1001多帧上报
+        content:
+          - hex: 684010007D060007409902600100210130012612071337000126491A1A4926F4859F0E6F6F0E9FE834FFB7001E050001267991759826383639303537303731353336303634383938363037423731303235383030383838383900094DBEF7498052BC8D7EFFEB86A9D75A241297A9B46C9B110C4F77289E3E000C2D2B16
+            desc: 注册帧
+            delay: 500
+          - hex: 6840100065060007409902600100220130038E37F1DBACCA4FA3C3AE7CC3A9778435771B6677E24B3CB7903EBA355186B3810956663D19385FB821D867C0A801ABF465BBD70D2FC3C6891D1D0CE7E7F44C16387917602FD6ED7F519292E87B9495B433AA16
+            desc: 主动上报
+            delay: 500
+          - hex: 684010001B0600074099026001001E013004261208134322FA2416
+            desc: 心跳包第一包
+            delay: 2000
+          - hex: 684010001B0600074099026001001E013004261208134322FA2416
+            desc: 心跳包第二包
+            delay: 2000
+          - hex: 684010001B0600074099026001001E013004261208134322FA2416
+            desc: 心跳包第三包
+            delay: 30000
+          - hex: 684010001B0600074099026001001E013004261208134322FA2416
+            desc: 心跳包第四包
+            delay: 30000
+          - hex: 684010001B0600074099026001001E013004261208134322FA2416
+            desc: 心跳包第五包
+            delay: 30000
 
     zyzt_xxx:
       name: 中油中泰
