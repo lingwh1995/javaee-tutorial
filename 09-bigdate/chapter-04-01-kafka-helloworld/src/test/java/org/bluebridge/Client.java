@@ -1,6 +1,6 @@
 package org.bluebridge;
 
-import org.bluebridge.producer.EventProducer;
+import org.bluebridge.producer.MessageProducer;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,7 +12,7 @@ import org.springframework.test.context.junit4.SpringRunner;
 public class Client {
 
     @Autowired
-    private EventProducer eventProducer;
+    private MessageProducer messageProducer;
 
     /**
      * 测试生产者
@@ -20,7 +20,7 @@ public class Client {
      */
     @Test
     public void testProduceByString() {
-        eventProducer.produceByString();
+        messageProducer.produceByString();
     }
 
     /**
@@ -29,7 +29,7 @@ public class Client {
      */
     @Test
     public void testProduceByMessage() {
-        eventProducer.produceByMessage();
+        messageProducer.produceByMessage();
     }
 
     /**
@@ -38,7 +38,7 @@ public class Client {
      */
     @Test
     public void testProduceByProducerRecord() {
-        eventProducer.produceByProducerRecord();
+        messageProducer.produceByProducerRecord();
     }
 
     /**
@@ -47,7 +47,7 @@ public class Client {
      */
     @Test
     public void testProduceBySendFunctionParams() {
-        eventProducer.produceBySendFunctionParams();
+        messageProducer.produceBySendFunctionParams();
     }
 
     /**
@@ -56,6 +56,6 @@ public class Client {
      */
     @Test
     public void testProduceBySendDefaultFunction() {
-        eventProducer.produceBysSendDefaultFunction();
+        messageProducer.produceBysSendDefaultFunction();
     }
 }

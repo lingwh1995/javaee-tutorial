@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component;
  * @date 2025/8/20 14:22
  */
 @Component
-public class EventProducer {
+public class MessageProducer {
 
     @Autowired
     private KafkaTemplate<String,String> kafkaTemplate;

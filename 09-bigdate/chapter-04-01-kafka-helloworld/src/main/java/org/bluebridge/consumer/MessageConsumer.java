@@ -4,7 +4,7 @@ import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
 
 @Component
-public class EventConsumer {
+public class MessageConsumer {
 
     @KafkaListener(topics = "hello-topic",groupId = "helloGroup")//使用监听的方式接收消息
     public void consumer(String event) {

@@ -30,8 +30,9 @@
         <module>chapter-02-01-zookeeper-official</module>
         <module>chapter-02-02-zookeeper-curator</module>
         <module>chapter-03-01-hive-myudf</module>
-        <module>chapter-04-01-mq-kafka</module>
-        <module>chapter-04-02-mq-mqtt</module>
+        <module>chapter-04-01-kafka-helloworld</module>
+        <module>chapter-04-02-kafka-sendapi</module>
+        <module>chapter-05-01-mqtt-helloworld</module>
     </modules>
 
     <dependencyManagement>
