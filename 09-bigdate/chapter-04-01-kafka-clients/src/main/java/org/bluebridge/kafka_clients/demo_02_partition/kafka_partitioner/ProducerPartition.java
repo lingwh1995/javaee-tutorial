@@ -1,4 +1,4 @@
-package org.bluebridge.kafka_clients.demo_02_partition;
+package org.bluebridge.kafka_clients.demo_02_partition.kafka_partitioner;
 
 import org.apache.kafka.clients.producer.*;
 import org.apache.kafka.common.serialization.StringSerializer;
@@ -64,6 +64,7 @@ public class ProducerPartition {
         //sendWithFixedPartition(kafkaProducer);  // 方案1：固定分区
         sendWithKeyHashPartition(kafkaProducer);  // 方案2：根据 key 的 hash 分区，key 为 null 时走粘性分区
         //sendWithStickyPartition(kafkaProducer); // 方案3：粘性分区
+        //sendWithStickyPartition(kafkaProducer); // 方案3：自定义分区器
 
         long end = System.currentTimeMillis();
 
