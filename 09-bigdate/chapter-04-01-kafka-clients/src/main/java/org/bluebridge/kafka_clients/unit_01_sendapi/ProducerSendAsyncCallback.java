@@ -1,4 +1,4 @@
-package org.bluebridge.kafka_clients.demo_01_sendapi;
+package org.bluebridge.kafka_clients.unit_01_sendapi;
 
 import org.apache.kafka.clients.producer.*;
 import org.apache.kafka.common.serialization.StringSerializer;
@@ -6,15 +6,14 @@ import org.apache.kafka.common.serialization.StringSerializer;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Properties;
-import java.util.concurrent.ExecutionException;
 
 /**
- * 带有回调的同步发送接口
+ * 带有回调的异步发送接口
  *
  * @author lingwh
  * @date 2026/12/12 10:58
  */
-public class ProducerSendSyncCallback {
+public class ProducerSendAsyncCallback {
 
     // 12小时制
     private static final DateTimeFormatter DATE_TIME_12H_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd hh:mm:ss");
@@ -22,7 +21,7 @@ public class ProducerSendSyncCallback {
     // 24小时制
     private static final DateTimeFormatter DATE_TIME_24H_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
-    public static void main(String[] args) throws InterruptedException, ExecutionException {
+    public static void main(String[] args) throws InterruptedException {
         // 1. 创建 kafka 生产者的配置对象
         Properties properties = new Properties();
 
@@ -40,35 +39,35 @@ public class ProducerSendSyncCallback {
 
         long start = System.currentTimeMillis();
 
-        // 4. 调用 send 方法,发送消息
+        // 4. 调用send方法,发送消息
         for (int i = 0; i < 30; i++) {
             kafkaProducer.send(
                     new ProducerRecord<>(
                             "hello",
                             "producer async callback " + i + " " + LocalDateTime.now().format(DATE_TIME_24H_FORMATTER)
                     ),
-                   new Callback() {
-                       // 该方法在 Producer 收到 ack 时调用，为异步调用
-                       @Override
-                       public void onCompletion(RecordMetadata metadata, Exception exception) {
-                           if (exception == null) {
-                               // 没有异常,输出信息到控制台
-                               System.out.println("线程名：" + Thread.currentThread().getName()
-                                       + ", 主题：" + metadata.topic()
-                                       + ", 分区：" + metadata.partition()
-                                       + ", 时间戳：" + metadata.timestamp());
-                           } else {
-                               // 出现异常打印
-                               exception.printStackTrace();
-                           }
-                       }
-                   })
-                   .get();
+                    new Callback() {
+                        // 该方法在 Producer 收到 ack 时调用，为异步调用
+                        @Override
+                        public void onCompletion(RecordMetadata metadata, Exception exception) {
+                            if (exception == null) {
+                                // 没有异常,输出信息到控制台
+                                System.out.println("线程名：" + Thread.currentThread().getName()
+                                        + ", 主题：" + metadata.topic()
+                                        + ", 分区：" + metadata.partition()
+                                        + ", 时间戳：" + metadata.timestamp());
+                            } else {
+                                // 出现异常打印
+                                exception.printStackTrace();
+                            }
+                        }
+                    }
+            );
         }
 
         long end = System.currentTimeMillis();
 
-        // 同步发送时，这条日志最后一行就才出了
+        // 异步发送时，这条日志第一行就输出了
         System.out.println(Thread.currentThread().getName() + " 发送数据一共用了 " + (end - start) + " ms");
 
         // 5. 关闭资源

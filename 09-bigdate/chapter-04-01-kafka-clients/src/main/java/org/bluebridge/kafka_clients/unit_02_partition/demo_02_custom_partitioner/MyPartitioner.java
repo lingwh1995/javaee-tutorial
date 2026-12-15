@@ -1,4 +1,4 @@
-package org.bluebridge.kafka_clients.demo_02_partition.custom_partitioner;
+package org.bluebridge.kafka_clients.unit_02_partition.demo_02_custom_partitioner;
 
 import org.apache.kafka.clients.producer.Partitioner;
 import org.apache.kafka.common.Cluster;

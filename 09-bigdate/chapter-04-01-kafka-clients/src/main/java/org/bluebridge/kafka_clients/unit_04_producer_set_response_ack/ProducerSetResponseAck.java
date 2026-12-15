@@ -1,4 +1,4 @@
-package org.bluebridge.kafka_clients.demo_01_sendapi;
+package org.bluebridge.kafka_clients.unit_04_producer_set_response_ack;
 
 import org.apache.kafka.clients.producer.KafkaProducer;
 import org.apache.kafka.clients.producer.ProducerConfig;
@@ -10,12 +10,12 @@ import java.time.format.DateTimeFormatter;
 import java.util.Properties;
 
 /**
- * 普通异步发送接口
+ * 在生产者端设置响应 ACK
  *
  * @author lingwh
- * @date 2026/12/12 10:58
+ * @date 2026/12/15 10:56
  */
-public class ProducerSendAsync {
+public class ProducerSetResponseAck {
 
     // 12小时制
     private static final DateTimeFormatter DATE_TIME_12H_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd hh:mm:ss");
@@ -36,6 +36,14 @@ public class ProducerSendAsync {
         //properties.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, "org.apache.kafka.common.serialization.StringSerializer");
         properties.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
 
+        // ----------------------------- 生产者参数调优开始 -----------------------------
+        // 设置 acks
+        properties.put(ProducerConfig.ACKS_CONFIG, "all");
+
+        // 重试次数 retries，默认是 int 最大值，2147483647
+        properties.put(ProducerConfig.RETRIES_CONFIG, 3);
+        // ----------------------------- 生产者参数调优开始 -----------------------------
+
         // 3. 创建 kafka 生产者对象
         KafkaProducer<String, String> kafkaProducer = new KafkaProducer<String, String>(properties);
 
@@ -52,4 +60,5 @@ public class ProducerSendAsync {
         // 5. 关闭资源
         kafkaProducer.close();
     }
+
 }
