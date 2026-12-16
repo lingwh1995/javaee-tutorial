@@ -12,8 +12,9 @@ import java.util.Properties;
  *
  * # 删除 hello 主题
  * kafka-topics.sh --bootstrap-server hadoop21:9092 --delete --topic hello
- * # 创建一个带有 3 分区 2 副本的 hello 主题
- * kafka-topics.sh --bootstrap-server hadoop21:9092 --create --partitions 3 --replication-factor 2 --topic hello
+ *
+ * # 创建一个带有 3 分区 3 副本的 hello 主题
+ * kafka-topics.sh --bootstrap-server hadoop21:9092 --create --partitions 3 --replication-factor 3 --topic hello
  *
  * public class ProducerRecord<K, V> {
  *
@@ -62,9 +63,8 @@ public class ProducerPartition {
 
         // 4. 调用send方法,发送消息（每次只调用其中一个方法，其余两个注掉）
         //sendWithFixedPartition(kafkaProducer);  // 方案1：固定分区
-        sendWithKeyHashPartition(kafkaProducer);  // 方案2：根据 key 的 hash 分区，key 为 null 时走粘性分区
-        //sendWithStickyPartition(kafkaProducer); // 方案3：粘性分区
-        //sendWithStickyPartition(kafkaProducer); // 方案3：自定义分区器
+        //sendWithKeyHashPartition(kafkaProducer);  // 方案2：根据 key 的 hash 分区，key 为 null 时走粘性分区
+        sendWithStickyPartition(kafkaProducer); // 方案3：粘性分区
 
         long end = System.currentTimeMillis();
 
@@ -106,7 +106,7 @@ public class ProducerPartition {
                             "hello",
                             1,
                             null,
-                            "producer async callback " + i + " " + LocalDateTime.now().format(DATE_TIME_24H_FORMATTER)
+                            "producer async callback " + String.format("%02d", i) + " " + LocalDateTime.now().format(DATE_TIME_24H_FORMATTER)
                     ),
                     CALLBACK
             );
@@ -124,7 +124,7 @@ public class ProducerPartition {
                     new ProducerRecord<>(
                             "hello",
                             null,
-                            "producer async callback " + i + " " + LocalDateTime.now().format(DATE_TIME_24H_FORMATTER)
+                            "producer async callback " + String.format("%02d", i) + " " + LocalDateTime.now().format(DATE_TIME_24H_FORMATTER)
                     ),
                     CALLBACK
             );
@@ -141,7 +141,7 @@ public class ProducerPartition {
             kafkaProducer.send(
                     new ProducerRecord<>(
                             "hello",
-                            "producer async callback " + i + " " + LocalDateTime.now().format(DATE_TIME_24H_FORMATTER)
+                            "producer async callback " + String.format("%02d", i) + " " + LocalDateTime.now().format(DATE_TIME_24H_FORMATTER)
                     ),
                     CALLBACK
             );

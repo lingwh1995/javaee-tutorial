@@ -61,7 +61,7 @@ public class ProducerEnableIdempotence {
             kafkaProducer.send(
                     new ProducerRecord<>(
                             "hello",
-                            "producer async " + i + " " + LocalDateTime.now().format(DATE_TIME_24H_FORMATTER)
+                            "producer async " + String.format("%02d", i) + " " + LocalDateTime.now().format(DATE_TIME_24H_FORMATTER)
                     )
             );
         }

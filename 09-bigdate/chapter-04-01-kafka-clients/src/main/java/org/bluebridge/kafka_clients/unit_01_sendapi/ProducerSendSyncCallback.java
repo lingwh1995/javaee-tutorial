@@ -45,7 +45,7 @@ public class ProducerSendSyncCallback {
             kafkaProducer.send(
                     new ProducerRecord<>(
                             "hello",
-                            "producer async callback " + i + " " + LocalDateTime.now().format(DATE_TIME_24H_FORMATTER)
+                            "producer async callback " + String.format("%02d", i) + " " + LocalDateTime.now().format(DATE_TIME_24H_FORMATTER)
                     ),
                    new Callback() {
                        // 该方法在 Producer 收到 ack 时调用，为异步调用

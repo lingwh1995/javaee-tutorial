@@ -35,7 +35,7 @@ public class ProducerPartitionMyPartitioner {
         properties.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
 
         // 3. 添加自定义分区器
-        properties.put(ProducerConfig.PARTITIONER_CLASS_CONFIG,"org.bluebridge.kafka_clients.demo_02_partition.custom_partitioner.MyPartitioner");
+        properties.put(ProducerConfig.PARTITIONER_CLASS_CONFIG, "org.bluebridge.kafka_clients.unit_02_partition.demo_02_custom_partitioner.MyPartitioner");
 
         // 4. 创建 kafka 生产者对象
         KafkaProducer<String, String> kafkaProducer = new KafkaProducer<String, String>(properties);
@@ -47,7 +47,7 @@ public class ProducerPartitionMyPartitioner {
             kafkaProducer.send(
                     new ProducerRecord<>(
                             "hello",
-                            "hello kafka " + i + " " + LocalDateTime.now().format(DATE_TIME_24H_FORMATTER)
+                            "hello kafka " + String.format("%02d", i) + " " + LocalDateTime.now().format(DATE_TIME_24H_FORMATTER)
                     ),
                     new Callback() {
                         // 该方法在 Producer 收到 ack 时调用，为异步调用
@@ -72,7 +72,7 @@ public class ProducerPartitionMyPartitioner {
             kafkaProducer.send(
                     new ProducerRecord<>(
                             "hello",
-                            "i am tomcat " + i + " " + LocalDateTime.now().format(DATE_TIME_24H_FORMATTER)
+                            "hello nginx " + String.format("%02d", i) + " " + LocalDateTime.now().format(DATE_TIME_24H_FORMATTER)
                     ),
                     new Callback() {
                         // 该方法在 Producer 收到 ack 时调用，为异步调用
