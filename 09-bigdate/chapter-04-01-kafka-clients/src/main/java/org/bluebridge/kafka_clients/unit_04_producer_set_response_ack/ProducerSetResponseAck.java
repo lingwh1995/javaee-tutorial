@@ -36,13 +36,13 @@ public class ProducerSetResponseAck {
         //properties.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, "org.apache.kafka.common.serialization.StringSerializer");
         properties.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
 
-        // ----------------------------- 生产者参数调优开始 -----------------------------
+        // ----------------------------- 生产者参数配置开始 -----------------------------
         // 设置 acks
         properties.put(ProducerConfig.ACKS_CONFIG, "all");
 
         // 重试次数 retries，默认是 int 最大值，2147483647
         properties.put(ProducerConfig.RETRIES_CONFIG, 3);
-        // ----------------------------- 生产者参数调优开始 -----------------------------
+        // ----------------------------- 生产者参数配置结束 -----------------------------
 
         // 3. 创建 kafka 生产者对象
         KafkaProducer<String, String> kafkaProducer = new KafkaProducer<String, String>(properties);

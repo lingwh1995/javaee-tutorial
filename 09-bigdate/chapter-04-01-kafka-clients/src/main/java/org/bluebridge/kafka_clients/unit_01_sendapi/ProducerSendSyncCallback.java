@@ -12,7 +12,7 @@ import java.util.concurrent.ExecutionException;
  * 带有回调的同步发送接口
  *
  * @author lingwh
- * @date 2026/12/12 10:58
+ * @date 2026/12/12 11:18
  */
 public class ProducerSendSyncCallback {
 
