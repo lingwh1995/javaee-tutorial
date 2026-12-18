@@ -1,4 +1,4 @@
-package org.bluebridge.kafka_clients.unit_01_sendapi;
+package org.bluebridge.kafka_clients.unit_01_producer_send_api;
 
 import org.apache.kafka.clients.producer.KafkaProducer;
 import org.apache.kafka.clients.producer.ProducerConfig;

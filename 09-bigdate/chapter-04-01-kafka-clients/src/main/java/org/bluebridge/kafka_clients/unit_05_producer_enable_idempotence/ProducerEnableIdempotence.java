@@ -1,4 +1,4 @@
-package org.bluebridge.kafka_clients.unit_05_enable_idempotence;
+package org.bluebridge.kafka_clients.unit_05_producer_enable_idempotence;
 
 import org.apache.kafka.clients.producer.KafkaProducer;
 import org.apache.kafka.clients.producer.ProducerConfig;

@@ -1,4 +1,4 @@
-package org.bluebridge.kafka_clients.unit_02_partition.demo_01_kafka_partitioner;
+package org.bluebridge.kafka_clients.unit_02_producer_partition.demo_01_kafka_partitioner;
 
 import org.apache.kafka.clients.producer.*;
 import org.apache.kafka.common.serialization.StringSerializer;
