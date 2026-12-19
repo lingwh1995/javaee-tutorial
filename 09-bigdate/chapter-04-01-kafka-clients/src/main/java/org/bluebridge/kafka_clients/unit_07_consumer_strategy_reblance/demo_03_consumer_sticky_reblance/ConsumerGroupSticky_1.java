@@ -31,7 +31,7 @@ public class ConsumerGroupSticky_1 {
         properties.put(ConsumerConfig.GROUP_ID_CONFIG, "consumer-group-sticky");
 
         // 配置消费者组消费策略
-        properties.put(ConsumerConfig.PARTITION_ASSIGNMENT_STRATEGY_CONFIG, RoundRobinAssignor.class.getName());
+        properties.put(ConsumerConfig.PARTITION_ASSIGNMENT_STRATEGY_CONFIG, StickyAssignor.class.getName());
 
         // 创建消费者对象
         KafkaConsumer<String, String> kafkaConsumer = new KafkaConsumer<String, String>(properties);
