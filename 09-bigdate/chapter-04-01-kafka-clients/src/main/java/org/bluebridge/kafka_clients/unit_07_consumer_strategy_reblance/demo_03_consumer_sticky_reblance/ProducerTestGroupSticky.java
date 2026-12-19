@@ -1,4 +1,4 @@
-package org.bluebridge.kafka_clients.unit_07_consumer_strategy_reblance.demo_03_consumer_sticky_reblanc;
+package org.bluebridge.kafka_clients.unit_07_consumer_strategy_reblance.demo_03_consumer_sticky_reblance;
 
 import org.apache.kafka.clients.producer.*;
 import org.apache.kafka.common.serialization.StringSerializer;

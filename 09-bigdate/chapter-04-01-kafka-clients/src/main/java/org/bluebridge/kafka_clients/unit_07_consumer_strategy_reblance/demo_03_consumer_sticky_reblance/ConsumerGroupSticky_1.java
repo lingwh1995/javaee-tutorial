@@ -1,4 +1,4 @@
-package org.bluebridge.kafka_clients.unit_07_consumer_strategy_reblance.demo_03_consumer_sticky_reblanc;
+package org.bluebridge.kafka_clients.unit_07_consumer_strategy_reblance.demo_03_consumer_sticky_reblance;
 
 import org.apache.kafka.clients.consumer.*;
 import org.apache.kafka.common.serialization.StringDeserializer;
@@ -8,12 +8,12 @@ import java.util.ArrayList;
 import java.util.Properties;
 
 /**
- * 消费者组成员-3（使用 Sticky 消费策略和再平衡策略）
+ * 消费者组成员-1（使用 Sticky 消费策略和再平衡策略）
  *
  * @author lingwh
- * @date 2026/12/19 17:03
+ * @date 2026/12/19 17:01
  */
-public class ConsumerGroupSticky_3 {
+public class ConsumerGroupSticky_1 {
 
     public static void main(String[] args) {
 
