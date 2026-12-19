@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.Properties;
 
 /**
- * 单独的消费者消费数据
+ * 单独的消费者
  *
  * @author lingwh
  * @date 2026/12/18 17:17
@@ -43,12 +43,20 @@ public class ConsumerStandalone {
 
         // 拉取数据打印
         while (true) {
-            // 设置1s中消费一批数据
-            ConsumerRecords<String, String> consumerRecords = kafkaConsumer.poll(Duration.ofSeconds(1));
+            // 设置 1s 中消费一批数据
+            ConsumerRecords<String, String> consumerRecords = kafkaConsumer.poll(Duration.ofMillis(100));
 
             // 打印消费到的数据
+            // 注意：3.x 版本 ConsumerRecord 默认 toString 会打印 timestamp/timestampType/serializedKeySize/serializedValueSize，
+            // 与教程（老版本输出 CreateTime = ...）格式不一致，这里手动拼接成教程格式
             for (ConsumerRecord<String, String> consumerRecord : consumerRecords) {
-                System.out.println(consumerRecord);
+                System.out.println("ConsumerRecord(topic = " + consumerRecord.topic()
+                        + ", partition = " + consumerRecord.partition()
+                        + ", leaderEpoch = " + consumerRecord.leaderEpoch().orElse(-1)
+                        + ", offset = " + consumerRecord.offset()
+                        + ", CreateTime = " + consumerRecord.timestamp()
+                        + ", key = " + consumerRecord.key()
+                        + ", value = " + consumerRecord.value() + ")");
             }
         }
     }

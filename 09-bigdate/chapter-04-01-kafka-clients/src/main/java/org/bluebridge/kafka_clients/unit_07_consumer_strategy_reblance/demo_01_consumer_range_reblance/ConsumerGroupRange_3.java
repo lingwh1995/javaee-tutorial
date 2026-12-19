@@ -1,9 +1,6 @@
-package org.bluebridge.kafka_clients.unit_06_consumer_receive_api.demo_02_consumer_group;
+package org.bluebridge.kafka_clients.unit_07_consumer_strategy_reblance.demo_01_consumer_range_reblance;
 
-import org.apache.kafka.clients.consumer.ConsumerConfig;
-import org.apache.kafka.clients.consumer.ConsumerRecord;
-import org.apache.kafka.clients.consumer.ConsumerRecords;
-import org.apache.kafka.clients.consumer.KafkaConsumer;
+import org.apache.kafka.clients.consumer.*;
 import org.apache.kafka.common.serialization.StringDeserializer;
 
 import java.time.Duration;
@@ -11,12 +8,12 @@ import java.util.ArrayList;
 import java.util.Properties;
 
 /**
- * 消费者组消费数据
+ * 消费者组成员-3（使用 Range 消费策略和再平衡策略）
  *
  * @author lingwh
- * @date 2026/12/18 17:20
+ * @date 2026/12/19 13:30
  */
-public class ConsumerGroup {
+public class ConsumerGroupRange_3 {
 
     public static void main(String[] args) {
 
@@ -31,7 +28,10 @@ public class ConsumerGroup {
         properties.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
 
         // 配置消费者组 必须
-        properties.put(ConsumerConfig.GROUP_ID_CONFIG, "consumer-group");
+        properties.put(ConsumerConfig.GROUP_ID_CONFIG, "consumer-group-range");
+
+        // 配置消费者组消费策略
+        properties.put(ConsumerConfig.PARTITION_ASSIGNMENT_STRATEGY_CONFIG, RangeAssignor.class.getName());
 
         // 创建消费者对象
         KafkaConsumer<String, String> kafkaConsumer = new KafkaConsumer<String, String>(properties);
@@ -44,11 +44,17 @@ public class ConsumerGroup {
         // 拉取数据打印
         while (true) {
             // 设置1s中消费一批数据
-            ConsumerRecords<String, String> consumerRecords = kafkaConsumer.poll(Duration.ofSeconds(1));
+            ConsumerRecords<String, String> consumerRecords = kafkaConsumer.poll(Duration.ofMillis(100));
 
             // 打印消费到的数据
             for (ConsumerRecord<String, String> consumerRecord : consumerRecords) {
-                System.out.println(consumerRecord);
+                System.out.println("ConsumerRecord(topic = " + consumerRecord.topic()
+                        + ", partition = " + consumerRecord.partition()
+                        + ", leaderEpoch = " + consumerRecord.leaderEpoch().orElse(-1)
+                        + ", offset = " + consumerRecord.offset()
+                        + ", CreateTime = " + consumerRecord.timestamp()
+                        + ", key = " + consumerRecord.key()
+                        + ", value = " + consumerRecord.value() + ")");
             }
         }
     }
