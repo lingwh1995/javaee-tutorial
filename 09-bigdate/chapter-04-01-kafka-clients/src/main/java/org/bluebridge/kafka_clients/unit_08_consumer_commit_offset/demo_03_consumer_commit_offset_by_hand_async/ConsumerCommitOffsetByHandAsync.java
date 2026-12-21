@@ -45,23 +45,39 @@ public class ConsumerCommitOffsetByHandAsync {
         kafkaConsumer.subscribe(topics);
 
         // 拉取数据打印
+        // try-catch 包住整个循环体：poll、业务处理都可能抛异常，不能让异常打死消费者进程；
+        // 未提交的 offset 会被下一轮 poll 重新消费到（at-least-once 语义）
         while (true) {
-            // 设置1s中消费一批数据
-            ConsumerRecords<String, String> consumerRecords = kafkaConsumer.poll(Duration.ofMillis(100));
+            try {
+                // 设置1s中消费一批数据
+                ConsumerRecords<String, String> consumerRecords = kafkaConsumer.poll(Duration.ofMillis(100));
 
-            // 打印消费到的数据
-            for (ConsumerRecord<String, String> consumerRecord : consumerRecords) {
-                System.out.println("ConsumerRecord(topic = " + consumerRecord.topic()
-                        + ", partition = " + consumerRecord.partition()
-                        + ", leaderEpoch = " + consumerRecord.leaderEpoch().orElse(-1)
-                        + ", offset = " + consumerRecord.offset()
-                        + ", CreateTime = " + consumerRecord.timestamp()
-                        + ", key = " + consumerRecord.key()
-                        + ", value = " + consumerRecord.value() + ")");
+                // 打印消费到的数据
+                for (ConsumerRecord<String, String> consumerRecord : consumerRecords) {
+                    System.out.println("ConsumerRecord(topic = " + consumerRecord.topic()
+                            + ", partition = " + consumerRecord.partition()
+                            + ", leaderEpoch = " + consumerRecord.leaderEpoch().orElse(-1)
+                            + ", offset = " + consumerRecord.offset()
+                            + ", CreateTime = " + consumerRecord.timestamp()
+                            + ", key = " + consumerRecord.key()
+                            + ", value = " + consumerRecord.value() + ")");
+                }
+
+                // 异步提交 offset
+                // 1. commitAsync 立即返回不阻塞主循环，提交结果通过回调异步通知，吞吐量比 commitSync 高
+                // 2. 与 commitSync 不同：提交失败不会抛异常、也不会自动重试（重试可能把已过期 generation 的
+                //    offset 提交回去造成数据错乱），失败只能通过回调拿到并记录日志
+                // 3. 回调中收到 CommitFailedException 同样说明发生了 rebalance，等下一轮 poll 重新入组即可
+                kafkaConsumer.commitAsync((offsets, exception) -> {
+                    if (exception != null) {
+                        System.out.println("异步提交失败：本批次 offset 未提交，下一轮 poll 会重新拉取本批数据！offsets = " + offsets);
+                        exception.printStackTrace();
+                    }
+                });
+            } catch (Exception e) {
+                // 兜底：poll、业务处理等环节的任何意外异常都不允许终止消费者
+                e.printStackTrace();
             }
-
-            // 异步提交offset
-            kafkaConsumer.commitAsync();
         }
     }
 

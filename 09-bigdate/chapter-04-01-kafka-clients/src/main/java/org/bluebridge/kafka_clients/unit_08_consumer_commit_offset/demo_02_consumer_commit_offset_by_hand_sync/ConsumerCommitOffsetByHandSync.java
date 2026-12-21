@@ -1,5 +1,6 @@
 package org.bluebridge.kafka_clients.unit_08_consumer_commit_offset.demo_02_consumer_commit_offset_by_hand_sync;
 
+import org.apache.kafka.clients.consumer.CommitFailedException;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
@@ -45,23 +46,37 @@ public class ConsumerCommitOffsetByHandSync {
         kafkaConsumer.subscribe(topics);
 
         // 拉取数据打印
+        // try-catch 包住整个循环体：poll、业务处理、提交 offset 三步都可能抛异常，
+        // 任何一步失败都只记录日志并放行，绝不能让异常打死消费者进程；
+        // 未提交的 offset 会被下一轮 poll 重新消费到（at-least-once 语义）
         while (true) {
-            // 设置1s中消费一批数据
-            ConsumerRecords<String, String> consumerRecords = kafkaConsumer.poll(Duration.ofMillis(100));
+            try {
+                // 设置1s中消费一批数据
+                ConsumerRecords<String, String> consumerRecords = kafkaConsumer.poll(Duration.ofMillis(100));
 
-            // 打印消费到的数据
-            for (ConsumerRecord<String, String> consumerRecord : consumerRecords) {
-                System.out.println("ConsumerRecord(topic = " + consumerRecord.topic()
-                        + ", partition = " + consumerRecord.partition()
-                        + ", leaderEpoch = " + consumerRecord.leaderEpoch().orElse(-1)
-                        + ", offset = " + consumerRecord.offset()
-                        + ", CreateTime = " + consumerRecord.timestamp()
-                        + ", key = " + consumerRecord.key()
-                        + ", value = " + consumerRecord.value() + ")");
+                // 打印消费到的数据
+                for (ConsumerRecord<String, String> consumerRecord : consumerRecords) {
+                    System.out.println("ConsumerRecord(topic = " + consumerRecord.topic()
+                            + ", partition = " + consumerRecord.partition()
+                            + ", leaderEpoch = " + consumerRecord.leaderEpoch().orElse(-1)
+                            + ", offset = " + consumerRecord.offset()
+                            + ", CreateTime = " + consumerRecord.timestamp()
+                            + ", key = " + consumerRecord.key()
+                            + ", value = " + consumerRecord.value() + ")");
+                }
+
+                // 同步提交 offset
+                // 1. commitSync 内部会对临时性错误（如网络抖动）自动重试，无需手动处理
+                // 2. CommitFailedException 表示提交前发生了 rebalance，分区已被回收给其他消费者，
+                //    重试提交毫无意义，只能记录日志，等下一轮 poll 重新入组后再继续消费
+                kafkaConsumer.commitSync();
+            } catch (CommitFailedException e) {
+                e.printStackTrace();
+                System.out.println("提交失败：提交前发生 rebalance，分区已被回收，本批次 offset 未提交，下一轮 poll 会重新拉取本批数据！");
+            } catch (Exception e) {
+                // 兜底：poll、业务处理等环节的任何意外异常都不允许终止消费者
+                e.printStackTrace();
             }
-
-            // 同步提交offset
-            kafkaConsumer.commitSync();
         }
     }
 
