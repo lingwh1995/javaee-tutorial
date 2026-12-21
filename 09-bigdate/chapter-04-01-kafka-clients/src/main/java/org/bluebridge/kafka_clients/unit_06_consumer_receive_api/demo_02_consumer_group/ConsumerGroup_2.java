@@ -31,7 +31,7 @@ public class ConsumerGroup_2 {
         properties.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
 
         // 配置消费者组 必须
-        properties.put(ConsumerConfig.GROUP_ID_CONFIG, "consumer-group");
+        properties.put(ConsumerConfig.GROUP_ID_CONFIG, "group-consumer-group");
 
         // 创建消费者对象
         KafkaConsumer<String, String> kafkaConsumer = new KafkaConsumer<String, String>(properties);

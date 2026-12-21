@@ -31,7 +31,7 @@ public class ConsumerStandalone {
         properties.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
 
         // 配置消费者组（组名任意起名） 必须
-        properties.put(ConsumerConfig.GROUP_ID_CONFIG, "consumer-standalone");
+        properties.put(ConsumerConfig.GROUP_ID_CONFIG, "group-consumer-standalone");
 
         // 创建消费者对象
         KafkaConsumer<String, String> kafkaConsumer = new KafkaConsumer<String, String>(properties);

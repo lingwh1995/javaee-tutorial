@@ -28,7 +28,7 @@ public class ConsumerGroupRound_1 {
         properties.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
 
         // 配置消费者组 必须
-        properties.put(ConsumerConfig.GROUP_ID_CONFIG, "consumer-group-range");
+        properties.put(ConsumerConfig.GROUP_ID_CONFIG, "group-consumer-round");
 
         // 配置消费者组消费策略
         properties.put(ConsumerConfig.PARTITION_ASSIGNMENT_STRATEGY_CONFIG, RoundRobinAssignor.class.getName());
