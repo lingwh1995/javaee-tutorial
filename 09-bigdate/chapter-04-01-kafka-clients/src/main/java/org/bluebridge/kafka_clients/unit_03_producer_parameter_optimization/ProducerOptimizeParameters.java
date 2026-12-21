@@ -1,4 +1,4 @@
-package org.bluebridge.kafka_clients.unit_03_producer_optimize_parameters;
+package org.bluebridge.kafka_clients.unit_03_producer_parameter_optimization;
 
 import org.apache.kafka.clients.producer.*;
 import org.apache.kafka.common.serialization.StringSerializer;
@@ -75,7 +75,7 @@ public class ProducerOptimizeParameters {
         for (int i = 0; i < 30; i++) {
             kafkaProducer.send(
                     new ProducerRecord<>(
-                            "hello",
+                            "test-ppo",
                             "producer async callback " + String.format("%02d", i) + " " + LocalDateTime.now().format(DATE_TIME_24H_FORMATTER)
                     ),
                     new Callback() {

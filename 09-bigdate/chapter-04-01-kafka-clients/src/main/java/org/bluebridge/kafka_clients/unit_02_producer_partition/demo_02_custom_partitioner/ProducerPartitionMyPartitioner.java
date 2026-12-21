@@ -46,8 +46,8 @@ public class ProducerPartitionMyPartitioner {
         for (int i = 0; i < 20; i++) {
             kafkaProducer.send(
                     new ProducerRecord<>(
-                            "hello",
-                            "hello kafka " + String.format("%02d", i) + " " + LocalDateTime.now().format(DATE_TIME_24H_FORMATTER)
+                            "test-partition",
+                            "i am kafka " + String.format("%02d", i) + " " + LocalDateTime.now().format(DATE_TIME_24H_FORMATTER)
                     ),
                     new Callback() {
                         // 该方法在 Producer 收到 ack 时调用，为异步调用
@@ -71,8 +71,8 @@ public class ProducerPartitionMyPartitioner {
         for (int i = 0; i < 20; i++) {
             kafkaProducer.send(
                     new ProducerRecord<>(
-                            "hello",
-                            "hello nginx " + String.format("%02d", i) + " " + LocalDateTime.now().format(DATE_TIME_24H_FORMATTER)
+                            "test-partition",
+                            "i am nginx " + String.format("%02d", i) + " " + LocalDateTime.now().format(DATE_TIME_24H_FORMATTER)
                     ),
                     new Callback() {
                         // 该方法在 Producer 收到 ack 时调用，为异步调用

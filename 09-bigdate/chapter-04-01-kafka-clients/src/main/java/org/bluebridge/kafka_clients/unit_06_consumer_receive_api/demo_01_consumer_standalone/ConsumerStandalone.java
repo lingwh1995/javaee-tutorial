@@ -38,7 +38,7 @@ public class ConsumerStandalone {
 
         // 注册要消费的主题（可以消费多个主题）
         ArrayList<String> topics = new ArrayList<>();
-        topics.add("hello");
+        topics.add("test-consumer-api");
         kafkaConsumer.subscribe(topics);
 
         // 拉取数据打印

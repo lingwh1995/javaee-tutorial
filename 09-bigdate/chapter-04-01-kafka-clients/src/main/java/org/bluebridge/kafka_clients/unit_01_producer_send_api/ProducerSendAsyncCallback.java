@@ -43,7 +43,7 @@ public class ProducerSendAsyncCallback {
         for (int i = 0; i < 30; i++) {
             kafkaProducer.send(
                     new ProducerRecord<>(
-                            "hello",
+                            "test-producer-api",
                             "producer async callback " + String.format("%02d", i) + " " + LocalDateTime.now().format(DATE_TIME_24H_FORMATTER)
                     ),
                     new Callback() {

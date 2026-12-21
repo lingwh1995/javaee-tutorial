@@ -38,7 +38,7 @@ public class ConsumerGroupSticky_2 {
 
         // 注册主题
         ArrayList<String> topics = new ArrayList<>();
-        topics.add("hello");
+        topics.add("test-consumer-sticky");
         kafkaConsumer.subscribe(topics);
 
         // 拉取数据打印

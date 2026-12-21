@@ -10,11 +10,11 @@ import java.util.Properties;
 /**
  * 测试 kafka 提供的五种分区方案
  *
- * # 删除 hello 主题
- * kafka-topics.sh --bootstrap-server hadoop21:9092 --delete --topic hello
+ * # 删除 test-partition 主题
+ * kafka-topics.sh --bootstrap-server hadoop21:9092 --delete --topic test-partition
  *
- * # 创建一个带有 3 分区 3 副本的 hello 主题
- * kafka-topics.sh --bootstrap-server hadoop21:9092 --create --partitions 3 --replication-factor 3 --topic hello
+ * # 创建一个带有 3 分区 3 副本的 test-partition 主题
+ * kafka-topics.sh --bootstrap-server hadoop21:9092 --create --partitions 3 --replication-factor 3 --topic test-partition
  *
  * public class ProducerRecord<K, V> {
  *
@@ -103,7 +103,7 @@ public class ProducerPartition {
         for (int i = 0; i < 30; i++) {
             kafkaProducer.send(
                     new ProducerRecord<>(
-                            "hello",
+                            "test-partition",
                             1,
                             null,
                             "producer async callback " + String.format("%02d", i) + " " + LocalDateTime.now().format(DATE_TIME_24H_FORMATTER)
@@ -122,7 +122,7 @@ public class ProducerPartition {
         for (int i = 0; i < 30; i++) {
             kafkaProducer.send(
                     new ProducerRecord<>(
-                            "hello",
+                            "test-partition",
                             null,
                             "producer async callback " + String.format("%02d", i) + " " + LocalDateTime.now().format(DATE_TIME_24H_FORMATTER)
                     ),
@@ -140,7 +140,7 @@ public class ProducerPartition {
         for (int i = 0; i < 30; i++) {
             kafkaProducer.send(
                     new ProducerRecord<>(
-                            "hello",
+                            "test-partition",
                             "producer async callback " + String.format("%02d", i) + " " + LocalDateTime.now().format(DATE_TIME_24H_FORMATTER)
                     ),
                     CALLBACK

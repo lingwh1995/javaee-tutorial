@@ -38,7 +38,7 @@ public class ConsumerGroupRound_3 {
 
         // 注册主题
         ArrayList<String> topics = new ArrayList<>();
-        topics.add("hello");
+        topics.add("test-consumer-round");
         kafkaConsumer.subscribe(topics);
 
         // 拉取数据打印

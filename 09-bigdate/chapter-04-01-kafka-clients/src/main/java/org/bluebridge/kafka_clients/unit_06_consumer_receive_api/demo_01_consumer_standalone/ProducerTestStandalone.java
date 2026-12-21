@@ -43,9 +43,9 @@ public class ProducerTestStandalone {
         for (int i = 0; i < 6; i++) {
             kafkaProducer.send(
                     // 指定分区号 0~5，(topic, partition, key, value) 中第二个参数是分区号
-                    // 注意：主题 hello 必须至少有 6 个分区，否则指定不存在的分区会导致对应消息发送失败
+                    // 注意：主题 test-consumer-api 必须至少有 6 个分区，否则指定不存在的分区会导致对应消息发送失败
                     new ProducerRecord<>(
-                            "hello",
+                            "test-consumer-api",
                             i,
                             null,
                             "kafka " + String.format("%02d", i) + " " + LocalDateTime.now().format(DATE_TIME_24H_FORMATTER)

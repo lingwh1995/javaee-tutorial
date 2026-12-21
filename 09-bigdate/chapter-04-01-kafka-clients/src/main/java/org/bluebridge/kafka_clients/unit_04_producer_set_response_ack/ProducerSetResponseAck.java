@@ -51,7 +51,7 @@ public class ProducerSetResponseAck {
         for (int i = 0; i < 10; i++) {
             kafkaProducer.send(
                     new ProducerRecord<>(
-                            "hello",
+                            "test-ack",
                             "producer async " + String.format("%02d", i) + " " + LocalDateTime.now().format(DATE_TIME_24H_FORMATTER)
                     )
             );
