@@ -1,4 +1,4 @@
-package org.bluebridge.kafka_clients.unit_08_consumer_commit_offset.demo_01_consumer_commit_offset_auto;
+package org.bluebridge.kafka_clients.unit_08_consumer_commit_offset_mode.demo_01_consumer_commit_offset_auto;
 
 import org.apache.kafka.clients.producer.*;
 import org.apache.kafka.common.serialization.StringSerializer;

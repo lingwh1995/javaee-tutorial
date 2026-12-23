@@ -1,4 +1,4 @@
-package org.bluebridge.kafka_clients.unit_08_consumer_commit_offset.demo_03_consumer_commit_offset_by_hand_async;
+package org.bluebridge.kafka_clients.unit_08_consumer_commit_offset_mode.demo_03_consumer_commit_offset_by_hand_async;
 
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.clients.consumer.ConsumerRecord;

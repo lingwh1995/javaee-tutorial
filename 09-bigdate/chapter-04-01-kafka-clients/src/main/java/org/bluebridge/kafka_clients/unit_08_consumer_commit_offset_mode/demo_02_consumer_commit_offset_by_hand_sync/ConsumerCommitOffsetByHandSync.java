@@ -1,4 +1,4 @@
-package org.bluebridge.kafka_clients.unit_08_consumer_commit_offset.demo_02_consumer_commit_offset_by_hand_sync;
+package org.bluebridge.kafka_clients.unit_08_consumer_commit_offset_mode.demo_02_consumer_commit_offset_by_hand_sync;
 
 import org.apache.kafka.clients.consumer.CommitFailedException;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
