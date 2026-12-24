@@ -33,7 +33,7 @@ import java.util.Properties;
  * 1. 先运行 ProducerTestOffsetByMysqlTransaction 发送 10 条消息
  * 2. 运行本类开始消费，中途直接 kill 掉进程（模拟宕机）
  * 3. 重新运行本类：能看到已消费过的 offset 被跳过（幂等），未消费的消息继续消费
- * 4. 消费结束后查看 mysql：order_message 无重复数据、无遗漏数据，printOffsets 打印消费进度
+ * 4. 消费结束后查看 mysql：order_message 无重复数据、无遗漏数据，printConsumerOffsets 打印消费进度
  *
  * @author lingwh
  * @date 2026/12/23 17:31
@@ -88,14 +88,14 @@ public class ConsumerOffsetByMysqlTransaction {
                     String content = parts[1];
 
                     try {
-                        boolean processed = offsetStore.processAndCommit(
+                        boolean consumed = offsetStore.consumeMessage(
                                 consumerRecord.topic(),
                                 consumerRecord.partition(),
                                 consumerRecord.offset(),
                                 orderNo,
                                 content
                         );
-                        if (processed) {
+                        if (consumed) {
                             System.out.println("消费成功: partition=" + consumerRecord.partition()
                                     + ", offset=" + consumerRecord.offset()
                                     + ", orderNo=" + orderNo
@@ -115,7 +115,7 @@ public class ConsumerOffsetByMysqlTransaction {
                 }
             }
         } finally {
-            offsetStore.printOffsets();
+            offsetStore.printConsumerOffsets();
             offsetStore.close();
             kafkaConsumer.close();
         }

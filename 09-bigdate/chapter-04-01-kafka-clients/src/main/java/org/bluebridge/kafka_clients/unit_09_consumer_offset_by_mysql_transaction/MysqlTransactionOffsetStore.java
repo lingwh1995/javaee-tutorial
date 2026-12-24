@@ -68,7 +68,8 @@ public class MysqlTransactionOffsetStore {
     }
 
     /**
-     * 消费并提交一条消息：业务入库 + 位移提交在同一个 mysql 事务中
+     * 处理一条消息：幂等预检查 + 业务入库 + 位移提交，三步在同一个 mysql 事务中原子完成
+     * （"事务提交"是本类的固有职责，方法名只描述业务动作，不再重复体现 commit）
      *
      * @param topic    主题
      * @param partition 分区
@@ -77,7 +78,7 @@ public class MysqlTransactionOffsetStore {
      * @param content  消息内容（模拟业务数据）
      * @return true = 本次实际处理入库；false = 位移已存在，判定为重复消费，幂等跳过
      */
-    public boolean processAndCommit(String topic, int partition, long offset, String orderNo, String content)
+    public boolean consumeMessage(String topic, int partition, long offset, String orderNo, String content)
             throws SQLException {
         // 连接断了先重连
         ensureConnection();
@@ -85,15 +86,15 @@ public class MysqlTransactionOffsetStore {
         try {
             connection.setAutoCommit(false);
 
-            // 1. 幂等预检查：该分区已成功消费的最大 offset >= 当前 offset，说明处理过，跳过
-            if (isProcessed(topic, partition, offset)) {
+            // 1. 幂等预检查：该分区已成功消费的最大 offset >= 当前 offset，说明已消费过，跳过
+            if (isAlreadyConsumed(topic, partition, offset)) {
                 connection.rollback();
                 return false;
             }
 
-            // 2. 业务数据入库（模拟真实业务：消费一条消息 = 落一条业务数据；
-            //    topic/partition/offset 三列仅作消费溯源记录，防重判定不依赖它们）
-            insertOrderMessage(topic, partition, offset, orderNo, content);
+            // 2. 业务数据入库（模拟真实业务：消费一条消息 = 落一条订单；
+            //    msg_ref 仅作消费溯源记录，防重判定不依赖它）
+            insertOrder(topic, partition, offset, orderNo, content);
 
             // 3. 提交消费位移
             upsertConsumerOffset(topic, partition, offset);
@@ -116,9 +117,10 @@ public class MysqlTransactionOffsetStore {
     }
 
     /**
-     * 幂等预检查：判断该 offset 是否已处理过（consumer_offset 表中该分区的最大 offset >= 当前 offset）
+     * 幂等预检查：判断该消息是否已被消费过（consumer_offset 表中该分区的最大 offset >= 当前 offset）
+     * （"已消费过" 比 "已处理过" 更准确——主语是消息，判定依据是位移）
      */
-    private boolean isProcessed(String topic, int partition, long offset) throws SQLException {
+    private boolean isAlreadyConsumed(String topic, int partition, long offset) throws SQLException {
         String sql = "SELECT consumer_offset FROM consumer_offset WHERE topic = ? AND partition_id = ?";
         try (PreparedStatement ps = connection.prepareStatement(sql)) {
             ps.setString(1, topic);
@@ -133,11 +135,12 @@ public class MysqlTransactionOffsetStore {
     }
 
     /**
-     * 业务数据入库（msg_ref 一列仅作消费溯源记录，格式 topic:partition:offset，用 ':' 分隔是因为
+     * 业务订单入库（模拟真实业务：消费一条消息 = 落一条订单；
+     * msg_ref 一列仅作消费溯源记录，格式 topic:partition:offset，用 ':' 分隔是因为
      * kafka 主题名合法字符 [a-zA-Z0-9._-] 中不含 ':'，反解析零歧义；
      * 防重由位移表预检查负责，uk_order_no 是业务唯一键兼方案正确性断言）
      */
-    private void insertOrderMessage(String topic, int partition, long offset, String orderNo, String content)
+    private void insertOrder(String topic, int partition, long offset, String orderNo, String content)
             throws SQLException {
         String msgRef = topic + ":" + partition + ":" + offset;
         String sql = "INSERT INTO order_message(msg_ref, order_no, content) VALUES(?, ?, ?)";
@@ -165,9 +168,10 @@ public class MysqlTransactionOffsetStore {
     }
 
     /**
-     * 查询当前已消费进度（直接查 consumer_offset 位移表，供演示观察使用）
+     * 查询并打印当前已消费进度（直接查 consumer_offset 位移表，供演示观察使用）
+     * （与表名对齐：consumer_offset 表的操作统一叫 ConsumerOffset）
      */
-    public void printOffsets() throws SQLException {
+    public void printConsumerOffsets() throws SQLException {
         ensureConnection();
         connection.setAutoCommit(true);
         String sql = "SELECT topic, partition_id, consumer_offset FROM consumer_offset ORDER BY topic, partition_id";
