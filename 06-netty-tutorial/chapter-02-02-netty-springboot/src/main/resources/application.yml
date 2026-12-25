@@ -7,3 +7,11 @@ spring:
 tcp:
   # 服务端监听端口（TcpNettyServer 中 @Value("${tcp.port:8888}") 读取，冒号后为缺省值）
   port: 8888
+
+# 日志配置
+logging:
+  level:
+    # LoggingHandler(LogLevel.DEBUG) 打的是 DEBUG 级日志，
+    # 而 Spring Boot 默认 root 级别是 INFO，不放开这里就看不到连接事件和报文 hex dump
+    io:
+      netty: debug
